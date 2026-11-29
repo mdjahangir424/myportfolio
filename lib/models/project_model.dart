@@ -8,6 +8,7 @@ class ProjectModel {
   final String image;
   final String githubUrl;
   final String liveUrl;
+  final String downloadUrl;
 
   const ProjectModel({
     required this.title,
@@ -18,6 +19,7 @@ class ProjectModel {
     required this.image,
     required this.githubUrl,
     required this.liveUrl,
+    this.downloadUrl = '',
   });
 }
 
