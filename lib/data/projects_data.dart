@@ -2,6 +2,18 @@ import '../models/project_model.dart';
 
 const List<ProjectModel> projectsData = [
   ProjectModel(
+    title: 'শ্রমিক সাথী',
+    description:
+        'A worker support application designed to make useful services and information more accessible to workers in Bangladesh.',
+    category: 'Android Application',
+    status: 'Released · Version 1.0.0',
+    technologies: 'Kotlin, Android, Firebase, Google Sign-In',
+    image: 'assets/images/sromik_sathi.svg',
+    githubUrl: 'https://github.com/mdjahangir424/SROMIK-SATHI',
+    liveUrl: '',
+    downloadUrl: 'https://github.com/mdjahangir424/SROMIK-SATHI/releases/download/v1.0.0/app-release.apk',
+  ),
+  ProjectModel(
     title: 'SkillSwap',
     description:
         'A skill-sharing community platform connecting people who want to learn, teach and exchange skills.',
