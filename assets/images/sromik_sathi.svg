@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#164e63"/></linearGradient></defs>
+  <rect width="800" height="450" rx="28" fill="url(#bg)"/>
+  <circle cx="400" cy="174" r="78" fill="#ffffff" opacity=".13"/>
+  <path d="M400 112c-30 0-54 24-54 54v18h108v-18c0-30-24-54-54-54zm-83 89h166v104H317z" fill="#fff" opacity=".95"/>
+  <path d="M370 229h60v12h-60zm0 25h60v12h-60z" fill="#0f766e"/>
+  <text x="400" y="360" font-family="Arial,sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#fff">শ্রমিক সাথী</text>
+  <text x="400" y="397" font-family="Arial,sans-serif" font-size="18" text-anchor="middle" fill="#ccfbf1">WORKER SUPPORT APPLICATION</text>
+</svg>
