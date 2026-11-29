@@ -74,6 +74,7 @@ class ProjectsScreen extends StatelessWidget {
                               image: project.image,
                               githubUrl: project.githubUrl,
                               liveUrl: project.liveUrl,
+                              downloadUrl: project.downloadUrl,
                             );
                           },
                         );
