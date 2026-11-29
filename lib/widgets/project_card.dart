@@ -11,6 +11,7 @@ class ProjectCard extends StatelessWidget {
   final String image;
   final String githubUrl;
   final String liveUrl;
+  final String downloadUrl;
 
   const ProjectCard({
     super.key,
@@ -22,6 +23,7 @@ class ProjectCard extends StatelessWidget {
     required this.image,
     required this.githubUrl,
     required this.liveUrl,
+    this.downloadUrl = '',
   });
 
   Future<void> _openLink(String url) async {
@@ -123,6 +125,16 @@ class ProjectCard extends StatelessWidget {
                           label: const Text('Live Demo'),
                           style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 12), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11))),
                         )),
+                      if (downloadUrl.trim().isNotEmpty) ...[
+                        if (githubUrl.trim().isNotEmpty || liveUrl.trim().isNotEmpty)
+                          const SizedBox(width: 10),
+                        Expanded(child: FilledButton.icon(
+                          onPressed: () => _openLink(downloadUrl),
+                          icon: const Icon(Icons.download_rounded, size: 17),
+                          label: const Text('Download APK'),
+                          style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 12), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11))),
+                        )),
+                      ],
                     ],
                   ),
                 ],
