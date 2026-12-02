@@ -17,6 +17,7 @@ import '../screens/automation_screen.dart' deferred as automation;
 import '../screens/contact_screen.dart' deferred as contact;
 import '../screens/legal_screen.dart';
 import '../screens/admin_orders_screen.dart';
+import '../screens/sromik_sathi_screen.dart';
 
 class PortfolioApp extends StatefulWidget {
   final bool initialDarkMode;
@@ -152,6 +153,14 @@ class _PortfolioAppState extends State<PortfolioApp> {
                     onNavigate: _navigateTo,
                   ),
                 ),
+              ),
+            ),
+            GoRoute(
+              path: '/sromik-sathi',
+              pageBuilder: (context, state) => _page(
+                state,
+                'শ্রমিক সাথী | Official App Website',
+                SromikSathiScreen(onNavigate: _navigateTo),
               ),
             ),
             GoRoute(
