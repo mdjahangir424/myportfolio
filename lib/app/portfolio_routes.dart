@@ -9,6 +9,7 @@ class PortfolioRoutes {
     '/services',
     '/courses',
     '/projects',
+    '/sromik-sathi',
     '/automation',
     '/contact',
     '/privacy-policy',
