@@ -6,12 +6,12 @@ const List<ProjectModel> projectsData = [
     description:
         'A worker support application designed to make useful services and information more accessible to workers in Bangladesh.',
     category: 'Android Application',
-    status: 'Released · Version 1.0.0',
+    status: 'Released · Version 1.1.0',
     technologies: 'Kotlin, Android, Firebase, Google Sign-In',
     image: 'assets/images/sromik_sathi.svg',
     githubUrl: 'https://github.com/mdjahangir424/SROMIK-SATHI',
-    liveUrl: '',
-    downloadUrl: 'https://github.com/mdjahangir424/SROMIK-SATHI/releases/download/v1.0.0/app-release.apk',
+    liveUrl: 'https://myportfolio-f6cfb.web.app/#/sromik-sathi',
+    downloadUrl: 'https://github.com/mdjahangir424/SROMIK-SATHI/releases/download/v1.1.0/app-release.apk',
   ),
   ProjectModel(
     title: 'SkillSwap',
