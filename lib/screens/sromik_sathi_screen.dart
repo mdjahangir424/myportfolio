@@ -5,7 +5,9 @@ import 'package:url_launcher/url_launcher.dart';
 import '../widgets/footer.dart';
 
 class SromikSathiScreen extends StatelessWidget {
-  const SromikSathiScreen({super.key});
+  final ValueChanged<String> onNavigate;
+
+  const SromikSathiScreen({super.key, required this.onNavigate});
 
   static const String _releaseUrl =
       'https://github.com/mdjahangir424/SROMIK-SATHI/releases/tag/v1.1.0';
@@ -258,7 +260,7 @@ class SromikSathiScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Part of the JannaSoft / independent software projects portfolio.',
+                      'An independent Android application project.',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colors.onSurface.withValues(alpha: 0.65),
@@ -269,7 +271,7 @@ class SromikSathiScreen extends StatelessWidget {
               ),
             ),
           ),
-          PortfolioFooter(onNavigate: (item) {}),
+          PortfolioFooter(onNavigate: onNavigate),
         ],
       ),
     );
