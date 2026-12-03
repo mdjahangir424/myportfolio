@@ -366,7 +366,7 @@ class CoursesScreen extends StatelessWidget {
           );
           final downloadButton = FilledButton.icon(
             onPressed: () => launchExternalUrl(
-              'https://github.com/mdjahangir424/overtimebd/releases/tag/v1.1.0',
+              'https://github.com/mdjahangir424/overtimebd/releases/download/v1.1.0/app-release.apk',
             ),
             icon: const Icon(Icons.download_rounded, size: 19),
             label: const Text('Download APK'),
