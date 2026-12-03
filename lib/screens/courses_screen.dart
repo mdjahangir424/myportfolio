@@ -7,6 +7,7 @@ import '../widgets/section_title.dart';
 import '../widgets/book_order_dialog.dart';
 import '../widgets/book_download_section.dart';
 import '../widgets/shared_screen_layout.dart';
+import '../utils/external_link.dart';
 
 class CoursesScreen extends StatelessWidget {
   final ValueChanged<String> onNavigate;
@@ -107,6 +108,8 @@ class CoursesScreen extends StatelessWidget {
               _buildBookCatalog(context),
               const SizedBox(height: 22),
               const BookDownloadSection(),
+              const SizedBox(height: 34),
+              _buildOvertimeAppCard(context),
               const SizedBox(height: 34),
               _buildComingSoon(context),
               const SizedBox(height: 28),
@@ -289,6 +292,107 @@ class CoursesScreen extends StatelessWidget {
     // The order dialog itself displays the success state and Order ID.
     if (!context.mounted || orderId == null) return;
 
+  }
+
+  Widget _buildOvertimeAppCard(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: theme.cardColor,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: colors.outlineVariant),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(
+              alpha: theme.brightness == Brightness.dark ? 0.10 : 0.035,
+            ),
+            blurRadius: 18,
+            offset: const Offset(0, 7),
+          ),
+        ],
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final compact = constraints.maxWidth < 560;
+          final details = Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                height: 54,
+                width: 54,
+                decoration: BoxDecoration(
+                  color: colors.primary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: Icon(Icons.phone_android_rounded,
+                    color: colors.primary, size: 30),
+              ),
+              const SizedBox(width: 15),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Overtime BD',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 7),
+                    Text(
+                      'An Android app for managing overtime records. '
+                      'Download the latest version from GitHub.',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colors.onSurfaceVariant,
+                        height: 1.6,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'ANDROID APP  •  VERSION 1.1.0',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: colors.primary,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 0.7,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+          final downloadButton = FilledButton.icon(
+            onPressed: () => launchExternalUrl(
+              'https://github.com/mdjahangir424/overtimebd/releases/tag/v1.1.0',
+            ),
+            icon: const Icon(Icons.download_rounded, size: 19),
+            label: const Text('Download APK'),
+          );
+
+          if (compact) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                details,
+                const SizedBox(height: 20),
+                downloadButton,
+              ],
+            );
+          }
+
+          return Row(
+            children: [
+              Expanded(child: details),
+              const SizedBox(width: 20),
+              downloadButton,
+            ],
+          );
+        },
+      ),
+    );
   }
 
   Widget _buildComingSoon(BuildContext context) {
