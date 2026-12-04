@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 
+import '../utils/app_colors.dart';
+
 class HeroSection extends StatelessWidget {
   final VoidCallback onViewProjects;
   final VoidCallback onContact;
@@ -229,14 +231,7 @@ class HeroSection extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            colors.primary,
-            colors.tertiary,
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        gradient: AppColors.brandGradient,
         borderRadius: BorderRadius.circular(28),
         boxShadow: [
           BoxShadow(
