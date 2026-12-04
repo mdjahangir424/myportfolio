@@ -272,8 +272,8 @@ class PortfolioFooter extends StatelessWidget {
                           foregroundColor: isDark
                               ? Colors.white
                               : colors.onSurface,
-                          side: const BorderSide(
-                            color: _accentColor,
+                          side: BorderSide(
+                            color: colors.primary,
                           ),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 18,
@@ -289,7 +289,7 @@ class PortfolioFooter extends StatelessWidget {
                         icon: const Icon(Icons.chat_outlined),
                         label: const Text('WhatsApp'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: _accentColor,
+                          backgroundColor: colors.primary,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 18,
