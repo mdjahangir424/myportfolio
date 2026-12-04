@@ -4,7 +4,7 @@
   "description": "Portfolio of Md Jahangir Alam, Flutter Developer and AI Automation Specialist.",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#F8FAFC",
+  "background_color": "#F4F7FB",
   "theme_color": "#2563EB",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
