@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import '../data/social_data.dart';
 import '../utils/external_link.dart';
+import '../utils/app_colors.dart';
 
 class PortfolioFooter extends StatelessWidget {
   final ValueChanged<String> onNavigate;
@@ -11,7 +12,6 @@ class PortfolioFooter extends StatelessWidget {
     required this.onNavigate,
   });
 
-  static const Color _accentColor = Color(0xFF3B82F6);
 
   Future<void> _openUrl(String url) async {
     await launchExternalUrl(url);
@@ -73,22 +73,12 @@ class PortfolioFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final colors = theme.colorScheme;
 
-    final backgroundColor = isDark
-        ? const Color(0xFF0B1120)
-        : const Color(0xFFF1F5F9);
-
-    final headingColor = isDark
-        ? Colors.white
-        : const Color(0xFF0F172A);
-
-    final textColor = isDark
-        ? const Color(0xFF94A3B8)
-        : const Color(0xFF475569);
-
-    final dividerColor = isDark
-        ? const Color(0xFF263247)
-        : const Color(0xFFCBD5E1);
+    final backgroundColor = isDark ? AppColors.darkBackground : AppColors.tint;
+    final headingColor = colors.onSurface;
+    final textColor = colors.onSurfaceVariant;
+    final dividerColor = colors.outlineVariant;
 
     final quickLinks = [
       'Home',
@@ -209,7 +199,7 @@ class PortfolioFooter extends StatelessWidget {
                                     Icon(
                                       item.icon,
                                       size: 18,
-                                      color: _accentColor,
+                                      color: colors.primary,
                                     ),
                                     const SizedBox(width: 10),
                                     Text(
@@ -281,7 +271,7 @@ class PortfolioFooter extends StatelessWidget {
                         style: OutlinedButton.styleFrom(
                           foregroundColor: isDark
                               ? Colors.white
-                              : const Color(0xFF1E293B),
+                              : colors.onSurface,
                           side: const BorderSide(
                             color: _accentColor,
                           ),
