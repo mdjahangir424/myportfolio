@@ -234,7 +234,7 @@ class _FeaturedProjectCard extends StatelessWidget {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: colors.onSurface,
                     fontWeight: FontWeight.bold,
                     fontSize: 14,
@@ -245,7 +245,7 @@ class _FeaturedProjectCard extends StatelessWidget {
                   category,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: colors.onSurfaceVariant,
                     fontSize: 11,
                   ),
