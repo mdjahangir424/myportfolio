@@ -69,7 +69,6 @@ class _FeaturedProjectsCarouselState extends State<FeaturedProjectsCarousel> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
 
     return Container(
       width: double.infinity,
