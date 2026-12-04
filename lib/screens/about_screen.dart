@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/section_title.dart';
+import '../utils/app_colors.dart';
 import '../widgets/shared_screen_layout.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -104,11 +105,7 @@ class AboutScreen extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 390),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [colors.primary, colors.tertiary],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+          gradient: AppColors.brandGradient,
           borderRadius: BorderRadius.circular(28),
           boxShadow: [
             BoxShadow(

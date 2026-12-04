@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../data/projects_data.dart';
+import '../utils/app_colors.dart';
 
 class FeaturedProjectsCarousel extends StatefulWidget {
   final VoidCallback onViewProjects;
@@ -68,22 +69,13 @@ class _FeaturedProjectsCarouselState extends State<FeaturedProjectsCarousel> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
 
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.symmetric(vertical: 42),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            colors.primary.withValues(alpha: 0.94),
-            Color.lerp(colors.primary, colors.tertiary, 0.48)!,
-            colors.primary.withValues(alpha: 0.94),
-          ],
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ),
+        gradient: AppColors.brandGradient,
       ),
       child: Column(
         children: [
@@ -205,7 +197,7 @@ class _FeaturedProjectCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
@@ -241,8 +233,8 @@ class _FeaturedProjectCard extends StatelessWidget {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Color(0xFF172554),
+                  style: TextStyle(
+                    color: colors.onSurface,
                     fontWeight: FontWeight.bold,
                     fontSize: 14,
                   ),
@@ -252,8 +244,8 @@ class _FeaturedProjectCard extends StatelessWidget {
                   category,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Color(0xFF64748B),
+                  style: TextStyle(
+                    color: colors.onSurfaceVariant,
                     fontSize: 11,
                   ),
                 ),
@@ -267,7 +259,7 @@ class _FeaturedProjectCard extends StatelessWidget {
 
   Widget _imageFallback(ColorScheme colors) {
     return Container(
-      color: const Color(0xFFE8ECF5),
+      color: colors.surfaceContainerHighest,
       alignment: Alignment.center,
       child: Icon(
         Icons.image_not_supported_outlined,

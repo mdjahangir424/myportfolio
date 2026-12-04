@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:web/web.dart' as web;
 
 import 'app_theme.dart';
+import '../utils/app_colors.dart';
 import 'portfolio_routes.dart';
 import '../widgets/navbar.dart';
 
@@ -235,7 +236,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
       key: state.pageKey,
       child: Title(
         title: title,
-        color: const Color(0xFF2563EB),
+        color: AppColors.primary,
         child: child,
       ),
     );
