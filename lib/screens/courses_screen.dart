@@ -8,6 +8,7 @@ import '../widgets/book_order_dialog.dart';
 import '../widgets/book_download_section.dart';
 import '../widgets/shared_screen_layout.dart';
 import '../utils/external_link.dart';
+import '../utils/app_colors.dart';
 
 class CoursesScreen extends StatelessWidget {
   final ValueChanged<String> onNavigate;
@@ -29,14 +30,14 @@ class CoursesScreen extends StatelessWidget {
       title: 'PDF Books & eBooks',
       subtitle: 'Guides, notes, and downloadable learning materials.',
       icon: Icons.menu_book_rounded,
-      accent: Color(0xFF0D9488),
+      accent: Color(0xFF4B8DFF),
       tag: 'DIGITAL BOOKS',
     ),
     _StoreCategory(
       title: 'Digital Products',
       subtitle: 'Useful templates, code resources, and developer tools.',
       icon: Icons.widgets_outlined,
-      accent: Color(0xFF8B5CF6),
+      accent: Color(0xFF1B3FA8),
       tag: 'READY-TO-USE RESOURCES',
     ),
   ];
@@ -134,8 +135,8 @@ class CoursesScreen extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: isDark
-              ? const [Color(0xFF172554), Color(0xFF172033), Color(0xFF1E1B4B)]
-              : const [Color(0xFFEFF6FF), Color(0xFFF1F5FF), Color(0xFFF5F3FF)],
+              ? [AppColors.darkSurface, const Color(0xFF172033), AppColors.darkBackground]
+              : [AppColors.primaryBright.withValues(alpha: 0.12), AppColors.tint, AppColors.card],
         ),
         borderRadius: BorderRadius.circular(26),
         border: Border.all(
@@ -171,7 +172,7 @@ class CoursesScreen extends StatelessWidget {
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                   height: 1.16,
-                  color: isDark ? Colors.white : const Color(0xFF172554),
+                  color: colors.onSurface,
                 ),
               ),
               const SizedBox(height: 14),
@@ -181,9 +182,7 @@ class CoursesScreen extends StatelessWidget {
                 textAlign: compact ? TextAlign.center : TextAlign.start,
                 style: theme.textTheme.bodyLarge?.copyWith(
                   height: 1.7,
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.78)
-                      : const Color(0xFF475569),
+                  color: colors.onSurfaceVariant,
                 ),
               ),
             ],
