@@ -337,7 +337,9 @@ class _PortfolioShellState extends State<_PortfolioShell> {
                   backgroundColor: theme.cardColor,
                   strokeWidth: 3,
                   displacement: 55,
-                  child: widget.child,
+                  // Lets visitors select and copy text on every page
+                  // (mouse drag on desktop, long-press on mobile).
+                  child: SelectionArea(child: widget.child),
                 ),
               ),
             ),
