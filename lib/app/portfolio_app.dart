@@ -339,7 +339,16 @@ class _PortfolioShellState extends State<_PortfolioShell> {
                   displacement: 55,
                   // Lets visitors select and copy text on every page
                   // (mouse drag on desktop, long-press on mobile).
-                  child: SelectionArea(child: widget.child),
+                  child: SelectionArea(
+                    // Always show Flutter's own Copy / Select all menu
+                    // (right-click on desktop, long-press / double-tap on mobile).
+                    contextMenuBuilder: (context, selectableRegionState) {
+                      return AdaptiveTextSelectionToolbar.selectableRegion(
+                        selectableRegionState: selectableRegionState,
+                      );
+                    },
+                    child: widget.child,
+                  ),
                 ),
               ),
             ),
