@@ -18,8 +18,6 @@ class HeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-
     return LayoutBuilder(
       builder: (context, constraints) {
         final isMobile = constraints.maxWidth < 750;
@@ -37,8 +35,8 @@ class HeroSection extends StatelessWidget {
             horizontal: isMobile ? 24 : 70,
             vertical: isMobile ? 55 : 90,
           ),
-          decoration: BoxDecoration(
-            color: colors.surface,
+          decoration: const BoxDecoration(
+            color: AppColors.primary,
           ),
           child: Center(
             child: ConstrainedBox(
@@ -82,7 +80,6 @@ class HeroSection extends StatelessWidget {
     bool isMobile,
   ) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,15 +90,18 @@ class HeroSection extends StatelessWidget {
             vertical: 9,
           ),
           decoration: BoxDecoration(
-            color: colors.primary.withValues(alpha: 0.10),
+            color: Colors.white.withValues(alpha: 0.16),
             borderRadius: BorderRadius.circular(30),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.35),
+            ),
           ),
-          child: Text(
+          child: const Text(
             'AVAILABLE FOR OPPORTUNITIES',
             style: TextStyle(
-              color: colors.primary,
+              color: Colors.white,
               fontSize: 11,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w800,
               letterSpacing: 1.2,
             ),
           ),
@@ -112,7 +112,8 @@ class HeroSection extends StatelessWidget {
         Text(
           'Hello, I am',
           style: theme.textTheme.titleLarge?.copyWith(
-            color: colors.onSurface.withValues(alpha: 0.70),
+            color: Colors.white.withValues(alpha: 0.90),
+            fontWeight: FontWeight.w600,
           ),
         ),
 
@@ -121,8 +122,9 @@ class HeroSection extends StatelessWidget {
         Text(
           'Md Jahangir Alam',
           style: theme.textTheme.headlineMedium?.copyWith(
+            color: Colors.white,
             fontSize: isMobile ? 34 : 46,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w900,
             height: 1.15,
           ),
         ),
@@ -132,9 +134,9 @@ class HeroSection extends StatelessWidget {
         Text(
           'Flutter Developer &\nAI Automation Specialist',
           style: theme.textTheme.titleLarge?.copyWith(
-            color: colors.primary,
+            color: Colors.white,
             fontSize: isMobile ? 20 : 25,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w800,
             height: 1.45,
           ),
         ),
@@ -148,7 +150,8 @@ class HeroSection extends StatelessWidget {
           'businesses and individuals work smarter.',
           style: theme.textTheme.bodyLarge?.copyWith(
             height: 1.85,
-            color: colors.onSurface.withValues(alpha: 0.78),
+            color: Colors.white.withValues(alpha: 0.92),
+            fontWeight: FontWeight.w500,
           ),
         ),
 
@@ -163,8 +166,11 @@ class HeroSection extends StatelessWidget {
               icon: const Icon(Icons.work_outline),
               label: const Text('View Projects'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: colors.primary,
-                foregroundColor: colors.onPrimary,
+                backgroundColor: Colors.white,
+                foregroundColor: AppColors.primary,
+                textStyle: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                ),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 22,
                   vertical: 17,
@@ -181,9 +187,13 @@ class HeroSection extends StatelessWidget {
               icon: const Icon(Icons.mail_outline),
               label: const Text('Contact Me'),
               style: OutlinedButton.styleFrom(
-                foregroundColor: colors.primary,
-                side: BorderSide(
-                  color: colors.primary,
+                foregroundColor: Colors.white,
+                textStyle: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                ),
+                side: const BorderSide(
+                  color: Colors.white,
+                  width: 1.5,
                 ),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 22,
@@ -229,15 +239,26 @@ class HeroSection extends StatelessWidget {
         maxWidth: 360,
       ),
       width: double.infinity,
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        gradient: AppColors.brandGradient,
+        color: Colors.white.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(28),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.55),
+          width: 2,
+        ),
         boxShadow: [
+          // Soft blue glow around the photo frame.
           BoxShadow(
-            color: colors.primary.withValues(alpha: 0.17),
-            blurRadius: 30,
-            offset: const Offset(0, 14),
+            color: AppColors.primaryBright.withValues(alpha: 0.70),
+            blurRadius: 60,
+            spreadRadius: 4,
+          ),
+          // Deep blue drop shadow for depth.
+          BoxShadow(
+            color: AppColors.primaryDark.withValues(alpha: 0.65),
+            blurRadius: 40,
+            offset: const Offset(0, 22),
           ),
         ],
       ),
@@ -279,17 +300,16 @@ class _HeroSkillChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: 12,
         vertical: 9,
       ),
       decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(30),
         border: Border.all(
-          color: colors.outlineVariant,
+          color: Colors.white.withValues(alpha: 0.45),
         ),
       ),
       child: Row(
@@ -298,14 +318,15 @@ class _HeroSkillChip extends StatelessWidget {
           Icon(
             icon,
             size: 16,
-            color: colors.primary,
+            color: Colors.white,
           ),
           const SizedBox(width: 7),
           Text(
             label,
             style: const TextStyle(
+              color: Colors.white,
               fontSize: 12,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
