@@ -126,9 +126,11 @@ class PortfolioFooter extends StatelessWidget {
                 builder: (context, constraints) {
                   final width = constraints.maxWidth;
 
-                  final itemWidth = width >= 950
+                  // ৪ কলাম ৭২০px থেকে (মোবাইলের Desktop mode ~৯৮০px ধরে),
+                  // ২ কলাম ৪৮০px থেকে, এর নিচে ১ কলাম।
+                  final itemWidth = width >= 720
                       ? (width - 72) / 4
-                      : width >= 600
+                      : width >= 480
                           ? (width - 24) / 2
                           : width;
 
